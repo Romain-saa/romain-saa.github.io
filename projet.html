@@ -12,19 +12,26 @@
   <style>
     .project-actions { margin-top: 22px; }
 
+    .project-num {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
     .card-head .status-wip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       margin-left: auto;
-      padding: 5px 12px;
-      border-radius: 14px;
-      background: rgba(251, 191, 36, 0.14);
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
       color: #fcd34d;
-      font-size: 0.75em;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 0.8em;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -38,7 +45,15 @@
 
     @media (max-width: 600px) {
       .card-head { flex-wrap: wrap; }
-      .card-head .status-wip { margin-left: 0; }
+      .project-num {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .card-head .status-wip { margin-left: 0; }
     }
   </style>
 </head>
@@ -67,16 +82,15 @@
 <main class="page-main">
   <header class="page-head">
     <h1 class="neon">Mes projets</h1>
-    <p class="subtitle">Réalisations en formation et en entreprise</p>
+    <p class="subtitle">Réalisations en entreprise et en formation</p>
   </header>
 
-  <!-- PROJET 1 : copie ce bloc <article> pour ajouter un projet -->
+  <!-- PROJET 1 : copier ce bloc article pour ajouter un projet -->
   <article class="card project">
     <div class="card-head">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg></span>
-      <h2>Projet 1</h2>
+      <div><span class="project-num">Projet 1 · Synchro Bus</span><h2>Récupération des logs des boîtiers Open Payment</h2></div>
     </div>
-    <p>Création d'une procédure pour récupérer les logs sur les boîtiers d'Open Payment.</p>
+    <p>Rédaction d'une procédure pour récupérer les logs des boîtiers de paiement Open Payment.</p>
     <div class="project-actions">
       <a href="Projet_1.pdf" target="_blank" rel="noopener" class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> Ouvrir le PDF</a>
     </div>
@@ -85,12 +99,11 @@
   <!-- PROJET 2 : en cours de développement -->
   <article class="card project">
     <div class="card-head">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg></span>
-      <h2>Projet 2</h2>
-      <span class="status-wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En cours de développement</span>
+      <div><span class="project-num">Projet 2 · Synchro Bus</span><h2>Mise en place d'une solution de sauvegarde</h2></div>
+      <span class="status-wip">En cours</span>
     </div>
     <p>Mise en place d'une méthode de sauvegarde des données de l'entreprise : étude des besoins,
-      choix de la solution et déploiement d'une politique de sauvegarde chez Synchro Bus.</p>
+      choix de la solution et déploiement d'une politique de sauvegarde.</p>
     <div class="project-actions">
       <span class="doc-soon">Documentation à venir</span>
     </div>
@@ -99,9 +112,8 @@
   <!-- PROJET 3 : en cours de développement -->
   <article class="card project">
     <div class="card-head">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg></span>
-      <h2>Projet 3</h2>
-      <span class="status-wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En cours de développement</span>
+      <div><span class="project-num">Projet 3</span><h2>Supervision avec Docker, Prometheus et Grafana</h2></div>
+      <span class="status-wip">En cours</span>
     </div>
     <p>Supervision d'une infrastructure avec Docker : déploiement de Prometheus pour collecter
       les métriques des serveurs et de Grafana pour les afficher dans des tableaux de bord.</p>
