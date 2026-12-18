@@ -347,7 +347,7 @@
       opacity: 0;
     }
 
-    .book[hidden] { display: none; }
+    .book[hidden], .cover[hidden] { display: none; }
 
     .book.appear { animation: book-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
@@ -356,7 +356,203 @@
       to   { opacity: 1; transform: none; }
     }
 
+    /* ===== RENDU RÉALISTE : textures cuir et parchemin ===== */
+    :root {
+      /* grain du cuir */
+      --leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.04 0 0 0 0 0.01 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* marbrures et usure du cuir */
+      --leather-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.04 0 0 0 0 0.01 0 0 0 1.2 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* grain et taches du parchemin */
+      --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --stains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 1.4 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* --- couverture --- */
+    .cover {
+      width: min(430px, 82vw);
+      border-radius: 4px 12px 12px 4px;
+      background:
+        radial-gradient(ellipse 70% 50% at 40% 30%, rgba(255, 190, 120, 0.14), transparent 70%),
+        var(--leather-wear),
+        var(--leather),
+        linear-gradient(135deg, #5b2814, #3d1a0b 55%, #2a1107);
+      box-shadow:
+        inset 0 0 0 2px rgba(0, 0, 0, 0.5),
+        inset 0 0 50px 8px rgba(0, 0, 0, 0.6),
+        inset 30px 0 30px -20px rgba(0, 0, 0, 0.7),
+        /* tranche des pages : bas et droite */
+        6px 6px 0 0 #e9dcb8,
+        8px 8px 0 0 #cdbb8e,
+        10px 10px 0 0 #e4d5ad,
+        12px 12px 0 0 #bfa978,
+        14px 14px 0 0 #3a1a0b,
+        0 40px 70px rgba(0, 0, 0, 0.75),
+        0 0 90px rgba(255, 150, 50, 0.1);
+    }
+
+    .cover:hover,
+    .cover:focus-visible {
+      transform: rotateY(-10deg);
+      box-shadow:
+        inset 0 0 0 2px rgba(0, 0, 0, 0.5),
+        inset 0 0 50px 8px rgba(0, 0, 0, 0.55),
+        inset 30px 0 30px -20px rgba(0, 0, 0, 0.7),
+        6px 6px 0 0 #e9dcb8, 8px 8px 0 0 #cdbb8e, 10px 10px 0 0 #e4d5ad, 12px 12px 0 0 #bfa978, 14px 14px 0 0 #3a1a0b,
+        0 40px 70px rgba(0, 0, 0, 0.75),
+        0 0 120px rgba(255, 160, 60, 0.22);
+    }
+
+    /* filets dorés repoussés dans le cuir */
+    .cover::before {
+      inset: 26px 26px 26px 54px;
+      border: 2px solid transparent;
+      border-image: linear-gradient(135deg, #f6dc8a, #9a7228 30%, #e8c66a 55%, #7d5a1c 80%, #d9b45a) 1;
+      box-shadow: 0 1px 0 rgba(255, 220, 150, 0.15), inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .cover::after {
+      inset: 36px 36px 36px 64px;
+      border: 1px solid rgba(201, 162, 74, 0.55);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+    }
+
+    /* nervures du dos (côté reliure) */
+    .spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34px;
+      border-radius: 4px 0 0 4px;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 17%, rgba(0, 0, 0, 0.55) 17% 17.6%, rgba(255, 210, 150, 0.12) 17.6% 18.4%, transparent 18.4% 20%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+    }
+
+    /* coins en métal ouvragé */
+    .corner {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #fbe3a0, #b48a35 35%, #7a5418 60%, #d8b05a);
+      clip-path: polygon(0 0, 100% 0, 100% 22%, 40% 22%, 22% 40%, 22% 100%, 0 100%);
+      filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.7));
+      pointer-events: none;
+    }
+    .corner.tl { top: 6px; left: 30px; }
+    .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner.bl { bottom: 6px; left: 30px; transform: scaleY(-1); }
+    .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    /* fermoir en cuir avec boucle dorée */
+    .clasp {
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      width: 52px;
+      height: 70px;
+      transform: translateY(-50%);
+      border-radius: 4px 10px 10px 4px;
+      background: var(--leather), linear-gradient(90deg, #3a1a0b, #4f2310);
+      box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+    .clasp::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      width: 24px;
+      height: 32px;
+      transform: translateY(-50%);
+      border: 4px solid #c9a24a;
+      border-radius: 6px;
+      background: radial-gradient(circle, #f3d482 0 3px, transparent 4px);
+      box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    /* médaillon et titre dorés */
+    .emblem {
+      width: 104px;
+      height: 104px;
+      border: 0;
+      background:
+        radial-gradient(circle at 50% 50%, #4a1f0c 0 58%, transparent 59%),
+        conic-gradient(from 30deg, #f6dc8a, #9a7228, #e8c66a, #7d5a1c, #f6dc8a, #9a7228, #e8c66a, #7d5a1c, #f6dc8a);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 170, 70, 0.18);
+    }
+
+    .emblem, .cover-title, .cover-name {
+      background-clip: border-box;
+    }
+
+    .gold {
+      background: linear-gradient(180deg, #fff0b8, #e0b85a 45%, #9a7228 55%, #f2d27a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.8));
+    }
+
+    .emblem .gold { font-size: 1em; }
+
+    /* --- livre ouvert --- */
+    .book {
+      background:
+        var(--leather-wear),
+        var(--leather),
+        linear-gradient(135deg, #4a2311, #2e140a 60%, #22100a);
+      border: 0;
+      box-shadow:
+        inset 0 0 0 2px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 4px rgba(201, 162, 74, 0.35),
+        inset 0 0 60px rgba(0, 0, 0, 0.6),
+        0 40px 80px rgba(0, 0, 0, 0.75),
+        0 0 90px rgba(255, 150, 50, 0.08);
+    }
+
+    .page {
+      background:
+        var(--stains),
+        var(--paper),
+        radial-gradient(ellipse at 50% 45%, #f3e4be, #e3cd9b 65%, #cfb07a);
+    }
+
+    /* courbure des pages vers la reliure + bords usés */
+    .page.left {
+      box-shadow:
+        inset -60px 0 50px -40px rgba(70, 35, 5, 0.65),
+        inset -6px 0 8px -4px rgba(40, 20, 0, 0.6),
+        inset 0 0 30px rgba(110, 70, 25, 0.45);
+    }
+    .page.right {
+      box-shadow:
+        inset 60px 0 50px -40px rgba(70, 35, 5, 0.65),
+        inset 6px 0 8px -4px rgba(40, 20, 0, 0.6),
+        inset 0 0 30px rgba(110, 70, 25, 0.45);
+    }
+
+    /* épaisseur des pages sur les bords extérieurs */
+    .spread::before,
+    .spread::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      bottom: -5px;
+      width: 7px;
+      background: repeating-linear-gradient(90deg, #efe2bd 0 1px, #c9b282 1px 2px);
+      box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    .spread::before { left: -6px; border-radius: 4px 0 0 4px; }
+    .spread::after { right: -6px; border-radius: 0 4px 4px 0; }
+
+    .page h2, .page .txt, .sname b { color: #3a2310; }
+    .page h2 { color: #4e230a; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4); }
+    .txt::first-letter { color: #7a2a10; text-shadow: 1px 1px 0 rgba(201, 162, 74, 0.6); }
+
     @media (max-width: 860px) {
+      .spread::before, .spread::after { display: none; }
       .spread { grid-template-columns: 1fr; gap: 10px; }
       .page { min-height: 0; padding: 28px 24px 30px; }
       .page.left, .page.right { border-radius: 6px; box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.3); }
@@ -401,12 +597,15 @@
 
   <div class="stage">
   <button type="button" class="cover" id="cover" aria-label="Ouvrir le grimoire">
+    <span class="spine"></span>
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <span class="clasp"></span>
     <span class="cover-inner">
-      <span class="cover-title">Grimoire</span>
+      <span class="cover-title gold">Grimoire</span>
       <span class="cover-rule"></span>
-      <span class="emblem" aria-hidden="true">R</span>
+      <span class="emblem" aria-hidden="true"><span class="gold">R</span></span>
       <span class="cover-rule"></span>
-      <span class="cover-name">Romain<br>Luypaerts</span>
+      <span class="cover-name gold">Romain<br>Luypaerts</span>
     </span>
   </button>
 
