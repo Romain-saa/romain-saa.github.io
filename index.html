@@ -399,50 +399,108 @@
     /* ===== PANNEAU DE CONTACT ===== */
     .contact { position: relative; }
 
-    /* Bouton "Me contacter" avec halo bleu qui respire doucement */
+    /* Police façon manga (Bangers, licence libre OFL) */
+    @font-face {
+      font-family: "Bangers";
+      src: url("fonts/bangers.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    /* Tortue Géniale : on clique dessus pour voir mes coordonnées */
     .contact-toggle {
-      padding: 10px 26px;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      background-color: rgba(10, 13, 18, 0.6);
-      color: var(--accent-light);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      background: none;
       font-family: inherit;
-      font-size: 1em;
-      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
-      backdrop-filter: blur(4px);
-      transition: background-color 0.2s, color 0.2s;
     }
 
-    .contact-toggle:hover,
-    .contact-toggle:focus-visible,
-    .contact-toggle[aria-expanded="true"] {
-      background-color: var(--accent);
-      color: var(--on-accent);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+    .contact-toggle img {
+      display: block;
+      width: auto;
+      height: 130px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+      transform-origin: 50% 100%;
+      transition: transform 0.25s;
     }
 
+    .contact-toggle:hover img,
+    .contact-toggle:focus-visible img { transform: rotate(-4deg) scale(1.05); }
 
-    /* Le panneau s'ouvre au-dessus du lien */
+    .contact-toggle[aria-expanded="true"] img { transform: scale(1.05); }
+
+    .contact-caption {
+      color: var(--text-muted);
+      font-size: 0.9em;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .contact-toggle:hover .contact-caption,
+    .contact-toggle:focus-visible .contact-caption { color: var(--accent); }
+
+    /* La bulle de BD s'ouvre au-dessus de Tortue Géniale */
     .contact-panel {
       position: absolute;
       left: 50%;
-      bottom: calc(100% + 14px);
+      bottom: calc(100% + 16px);
       z-index: 20;
       transform: translateX(-50%);
       display: grid;
-      gap: 8px;
+      gap: 10px;
       width: max-content;
       max-width: calc(100vw - 30px);
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background-color: rgba(18, 24, 33, 0.96);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px var(--accent-soft);
+      padding: 16px 18px;
+      border: 3px solid #111;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+      color: #111;
       text-align: left;
       animation: pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* pointe de la bulle */
+    .contact-panel::before,
+    .contact-panel::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-style: solid;
+    }
+
+    .contact-panel::before {
+      top: 100%;
+      border-width: 18px 14px 0;
+      border-color: #111 transparent transparent;
+    }
+
+    .contact-panel::after {
+      top: calc(100% - 1px);
+      border-width: 13px 10px 0;
+      border-color: #fff transparent transparent;
+    }
+
+    .contact-panel,
+    .contact-panel *:not(.bubble-title) { text-shadow: none !important; }
+    .contact-panel .bubble-title { text-shadow: 2px 2px 0 #f6c90e !important; }
+
+    .bubble-title {
+      margin: 0;
+      color: #e8590c;
+      font-family: "Bangers", "Impact", sans-serif;
+      font-size: 1.7em;
+      font-weight: 400;
+      letter-spacing: 1px;
+      line-height: 1;
+      text-align: center;
+      -webkit-text-stroke: 1px #111;
+      text-shadow: 2px 2px 0 #f6c90e;
     }
 
     .contact-panel[hidden] { display: none; }
@@ -463,7 +521,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--text);
+      color: #111;
       font-weight: 700;
       font-size: 0.95em;
       text-shadow: none;
@@ -474,22 +532,22 @@
       height: 18px;
       flex-shrink: 0;
       fill: none;
-      stroke: var(--accent);
+      stroke: #e8590c;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .socials .contact-link:hover { color: var(--accent); }
+    .socials .contact-link:hover { color: #e8590c; }
 
     .copy-btn {
       flex-shrink: 0;
       min-width: 74px;
       padding: 6px 12px;
       border-radius: 16px;
-      border: 1px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
+      border: 2px solid #111;
+      background: #f6c90e;
+      color: #111;
       font-family: inherit;
       font-size: 0.82em;
       font-weight: 700;
@@ -497,11 +555,11 @@
       transition: all 0.25s;
     }
 
-    .copy-btn:hover { background-color: var(--accent-soft); }
+    .copy-btn:hover { background-color: #ffd93d; }
 
     .copy-btn.done {
-      background-color: var(--accent);
-      color: var(--on-accent);
+      background-color: #e8590c;
+      color: #fff;
     }
 
     /* Apparition en fondu, élément par élément */
@@ -659,10 +717,14 @@
       <ul class="socials fade-up delay-5">
         <li class="contact">
           <button type="button" class="contact-toggle" id="contactToggle"
-                  aria-expanded="false" aria-controls="contactPanel">Me contacter</button>
+                  aria-expanded="false" aria-controls="contactPanel" aria-label="Me contacter">
+            <img src="img/tortue-geniale.webp" alt="" width="223" height="320">
+            <span class="contact-caption">Me contacter</span>
+          </button>
 
           <!-- Panneau de contact : e-mail (copiable) et téléphone -->
           <div class="contact-panel" id="contactPanel" hidden>
+            <p class="bubble-title">Me contacter !</p>
             <div class="contact-row">
               <a href="mailto:romain.luypaerts@gmail.com" class="contact-link">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
