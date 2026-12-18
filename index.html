@@ -192,6 +192,44 @@
       to   { transform: scale(1.15); }
     }
 
+    /* ===== PHOTO DE ROMAIN (détourée) ===== */
+    .hero-me {
+      display: none;
+    }
+
+    @media (min-width: 1100px) {
+      .hero { justify-content: flex-start; padding-left: 7vw; padding-right: 7vw; }
+      .hero-content { max-width: 640px; }
+
+      .hero-me {
+        display: block;
+        position: absolute;
+        right: 6vw;
+        bottom: 0;
+        z-index: 0;
+        height: min(84vh, 880px);
+        pointer-events: none;
+      }
+
+      /* halo bleu derrière, pour fondre la photo dans le décor */
+      .hero-me::before {
+        content: "";
+        position: absolute;
+        inset: 12% -15% 0;
+        background: radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.22), transparent 65%);
+        z-index: -1;
+      }
+
+      .hero-me img {
+        display: block;
+        height: 100%;
+        width: auto;
+        filter: brightness(0.86) contrast(1.05) saturate(0.95) drop-shadow(0 0 24px rgba(0, 0, 0, 0.6));
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      }
+    }
+
     /* Lisibilité du texte par-dessus le décor */
     .hero-content .pitch,
     .hero-content .subtitle,
@@ -579,6 +617,10 @@
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-photo"></div>
       <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-me fade-up delay-2" aria-hidden="true">
+      <img src="img/romain.webp" alt="" width="735" height="1100">
     </div>
 
     <div class="hero-content">
