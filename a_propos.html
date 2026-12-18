@@ -271,7 +271,6 @@
 <main class="page-main about">
   <header class="page-head">
     <h1 class="neon">À propos de moi</h1>
-    <p class="subtitle">Clique sur une planète pour découvrir mon parcours</p>
   </header>
 
   <div class="system" id="system">
@@ -322,8 +321,6 @@
       </button>
     </div>
   </div>
-
-  <p class="hint" id="hint">Les planètes s'arrêtent quand tu en choisis une.</p>
 
   <article class="info" id="info" hidden aria-live="polite">
     <button type="button" class="info-close" id="infoClose" aria-label="Fermer">✕</button>
@@ -379,7 +376,6 @@
 
   const system = document.getElementById("system");
   const info = document.getElementById("info");
-  const hint = document.getElementById("hint");
   const infoTitle = document.getElementById("infoTitle");
   const infoText = document.getElementById("infoText");
   const planets = document.querySelectorAll(".planet");
@@ -391,7 +387,6 @@
     infoTitle.textContent = d.title;
     infoText.textContent = d.text;
     info.hidden = false;
-    hint.hidden = true;
     paused = true;
     // relance l'animation d'apparition
     info.style.animation = "none"; info.offsetHeight; info.style.animation = "";
@@ -399,7 +394,6 @@
 
   function closeInfo() {
     info.hidden = true;
-    hint.hidden = false;
     planets.forEach((p) => p.classList.remove("active"));
     paused = false;
   }
