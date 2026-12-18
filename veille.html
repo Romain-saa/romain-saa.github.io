@@ -28,63 +28,119 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0 25px;
-      align-items: start;
+      align-items: stretch;
     }
 
-    .feed-head { margin-bottom: 6px; }
-    .feed-head h2 { margin: 0 0 4px; font-size: 1.3em; }
-
-    .feed-desc {
-      margin: 0 0 14px !important;
-      color: var(--text-muted) !important;
-      font-size: 0.92em;
-      line-height: 1.5 !important;
+    .feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .feed-list { list-style: none; margin: 0; padding: 0; }
+    .feed-head h2 { margin: 0; font-size: 1.2em; }
 
-    .feed-item {
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .feed-item a { display: block; }
+    .count {
+      min-width: 38px;
+      color: var(--text-muted);
+      font-size: 0.85em;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .feed-item h3 {
-      margin: 0 0 6px;
+    .arrow {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      background: transparent;
       color: var(--text);
-      font-size: 1em;
-      font-weight: 600;
-      line-height: 1.45;
-      transition: color 0.2s;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
     }
 
-    .feed-item a:hover h3,
-    .feed-item a:focus-visible h3 { color: var(--accent); }
+    .arrow:hover { border-color: var(--accent); color: var(--accent); }
+    .arrow:disabled { opacity: 0.35; cursor: default; border-color: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .arrow svg { width: 16px; height: 16px; }
+
+    .carousel { min-width: 0; }
+
+    /* Photo libre de droits (Unsplash, Rodrigo Rodrigues) derrière l'encadré jeux */
+    .carousel.jeux {
+      background:
+        linear-gradient(rgba(10, 13, 18, 0.80), rgba(10, 13, 18, 0.92)),
+        url("https://images.unsplash.com/photo-1762983701995-9e75c4d5a812?fm=jpg&q=70&w=1200&fit=crop") center / cover,
+        #0f141b;
+    }
+    .viewport { overflow: hidden; }
+
+    .track {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      padding-top: 18px;
+    }
+
+    .slide a { display: block; }
 
     .meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 10px;
+      margin-bottom: 8px;
       color: var(--text-muted);
       font-size: 0.82em;
     }
 
     .meta .src { color: var(--accent); font-weight: 600; }
 
+    .slide h3 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.05em;
+      font-weight: 600;
+      line-height: 1.45;
+      transition: color 0.2s;
+    }
+
+    .slide a:hover h3,
+    .slide a:focus-visible h3 { color: var(--accent); }
+
     .summary {
-      margin: 6px 0 0 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 8px 0 0 !important;
       color: #aab3c0 !important;
       font-size: 0.9em;
       line-height: 1.55 !important;
     }
 
-    /* Badges de criticité (CERT-FR) */
+    /* Criticité (CERT-FR) */
     .badge {
       padding: 2px 8px;
       border-radius: 5px;
-      font-size: 0.95em;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -95,23 +151,13 @@
     .lvl-0 { background: rgba(255, 255, 255, 0.07); color: var(--text-muted); }
 
     .risks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .risk {
-      padding: 2px 8px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #c3cad5;
-      font-size: 0.8em;
+      margin: 8px 0 0 !important;
+      color: #aab3c0 !important;
+      font-size: 0.9em;
     }
 
     .feed-empty {
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
+      padding-top: 18px;
       color: var(--text-muted);
       font-size: 0.92em;
     }
@@ -155,20 +201,28 @@
   </header>
 
   <div class="feeds">
-    <section class="card feed">
+    <section class="card feed carousel jeux">
       <div class="feed-head">
         <h2>Jeux vidéo et matériel</h2>
-        <p class="feed-desc">Sorties, actualité du jeu vidéo et du matériel informatique (cartes graphiques, processeurs, consoles).</p>
+        <div class="nav-arrows">
+          <button class="arrow prev" type="button" aria-label="Article précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="count" aria-live="polite"></span>
+          <button class="arrow next" type="button" aria-label="Article suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
       </div>
-      <ul class="feed-list" id="feed-jeux"></ul>
+      <div class="viewport"><ul class="track" id="feed-jeux"></ul></div>
     </section>
 
-    <section class="card feed">
+    <section class="card feed carousel">
       <div class="feed-head">
         <h2>Failles de sécurité (CERT-FR)</h2>
-        <p class="feed-desc">Alertes et avis de sécurité publiés par le CERT-FR, le centre de veille de l'ANSSI, avec les risques associés.</p>
+        <div class="nav-arrows">
+          <button class="arrow prev" type="button" aria-label="Article précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="count" aria-live="polite"></span>
+          <button class="arrow next" type="button" aria-label="Article suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
       </div>
-      <ul class="feed-list" id="feed-cert"></ul>
+      <div class="viewport"><ul class="track" id="feed-cert"></ul></div>
     </section>
   </div>
 </main>
@@ -201,9 +255,9 @@
   }
 
   function jeuxItem(it) {
-    return `<li class="feed-item"><a href="${esc(it.link)}" target="_blank" rel="noopener">
-      <h3>${esc(it.title)}</h3>
+    return `<li class="slide"><a href="${esc(it.link)}" target="_blank" rel="noopener">
       <div class="meta"><span class="src">${esc(it.source)}</span><span>${fmtDate(it.date)}</span></div>
+      <h3>${esc(it.title)}</h3>
       ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ""}
     </a></li>`;
   }
@@ -214,23 +268,61 @@
       .replace(/\s*\(CERTFR-[^)]*\)\s*$/, "")
       .replace(/\s*\(\d{1,2}(er)? [^)]+ \d{4}\)\s*$/, "");
     const kind = it.type === "alerte" ? "Alerte" : "Avis";
-    const risks = (it.risks || []).map((r) => `<span class="risk">${esc(r)}</span>`).join("");
-    return `<li class="feed-item"><a href="${esc(it.link)}" target="_blank" rel="noopener">
-      <h3>${esc(title)}</h3>
+    const risks = (it.risks || []).join(", ");
+    return `<li class="slide"><a href="${esc(it.link)}" target="_blank" rel="noopener">
       <div class="meta">
         <span class="badge lvl-${it.level || 0}">${kind} · ${LEVELS[it.level || 0]}</span>
-        ${it.ref ? `<span>${esc(it.ref)}</span>` : ""}
         <span>${fmtDate(it.date)}</span>
       </div>
-      ${risks ? `<div class="risks">${risks}</div>` : ""}
+      <h3>${esc(title)}</h3>
+      ${risks ? `<p class="risks">Risques : ${esc(risks)}</p>` : ""}
     </a></li>`;
   }
 
+  // Remplit un encadré et active les flèches (un article à la fois)
   function fill(id, items, render) {
-    const ul = document.getElementById(id);
-    ul.innerHTML = items && items.length
-      ? items.map(render).join("")
-      : '<li class="feed-empty">Aucun article pour le moment : le fil se met à jour chaque matin.</li>';
+    const track = document.getElementById(id);
+    const box = track.closest(".carousel");
+    const prev = box.querySelector(".prev");
+    const next = box.querySelector(".next");
+    const count = box.querySelector(".count");
+
+    if (!items || !items.length) {
+      track.innerHTML = '<li class="feed-empty">Aucun article pour le moment.</li>';
+      prev.disabled = next.disabled = true;
+      count.textContent = "";
+      return;
+    }
+
+    track.innerHTML = items.map(render).join("");
+    let i = 0;
+
+    function show(n) {
+      i = Math.max(0, Math.min(items.length - 1, n));
+      track.style.transform = `translateX(-${i * 100}%)`;
+      track.querySelectorAll(".slide").forEach((li, k) => {
+        li.setAttribute("aria-hidden", k !== i);
+        li.querySelector("a").tabIndex = k === i ? 0 : -1;
+      });
+      count.textContent = `${i + 1} / ${items.length}`;
+      prev.disabled = i === 0;
+      next.disabled = i === items.length - 1;
+    }
+
+    prev.onclick = () => show(i - 1);
+    next.onclick = () => show(i + 1);
+
+    // glisser du doigt sur mobile
+    let x0 = null;
+    track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+      x0 = null;
+    });
+
+    show(0);
   }
 
   fetch("data/veille.json", { cache: "no-cache" })
