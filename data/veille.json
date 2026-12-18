@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-18T09:59+00:00",
+ "updated": "2026-12-18T10:30+00:00",
  "sections": {
   "jeux": [
    {
-    "title": "« Il y aura des surprises pour tout le monde » La success story de Clair Obscur Expedition 33 n'a plus de limites, Sandfall fait une nouvelle annonce pour la France",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/clair-obscur-expedition-33-concert-a-painted-symphony-nouvelle-date-728948?utm_source=RSS",
-    "date": "2026-12-18T09:06:46+00:00",
+    "title": "Prime Video lance sa nouvelle série évènement adaptée d'un classique et ça devrait cartonner",
+    "link": "https://www.gameblog.fr/jeu-video/ed/news/prime-video-conte-deux-cites-dispo-728956?utm_source=RSS",
+    "date": "2026-12-18T10:15:20+00:00",
     "source": "Gameblog",
-    "summary": "Vous n’avez pas pu obtenir de place pour l’ultime concert de Clair Obscur Expedition 33 ? Bonne nouvelle : une autre date vient d’être ajoutée, voici tout ce qu’il faut savoir."
+    "summary": "Prime Video lance une nouvelle série évènement librement adaptée d'un roman à succès. Avec ses décors et son casting 5 étoiles, ça pourrait bien être une excellente surprise."
    },
    {
-    "title": "« Ça va être putain de génial » Après Cyberpunk 2077, Keanu Reeves s'enflamme pour son retour en Johnny Silverhand",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/cyberpunk-2077-keanu-reeves-serie-728945?utm_source=RSS",
-    "date": "2026-12-18T08:59:24+00:00",
+    "title": "Après 8 ans, le film L'Attaque des Titans donne enfin de ses nouvelles",
+    "link": "https://www.gameblog.fr/jeu-video/ed/news/attaque-des-titans-film-hollywood-728949?utm_source=RSS",
+    "date": "2026-12-18T09:45:53+00:00",
     "source": "Gameblog",
-    "summary": "Keanu Reeves reprendra du service en tant que Johnny Silverhand dans la prochaine série d’animation se déroulant dans l’univers de Cyberpunk 2077. Voici ce qu’il en pense."
+    "summary": "L’Attaque des Titans reviendra sur grand écran dans une adaptation hollywoodienne en live-action. Après 8 ans de silence, le film avance enfin et donne de ses nouvelles."
    },
    {
     "title": "Les tarifs de la RAM et des SSD commencent enfin à baisser, avant une nouvelle hausse ?",
@@ -24,11 +24,18 @@
     "summary": "Les prix de la DRAM et de la mémoire NAND reculent, d'après des sources de l'industrie citées par plusieurs médias. Certains modules DDR5 reviendraient à leur niveau de l'an dernier. Les prix de détail, eux, restent…"
    },
    {
-    "title": "Epic Games Store : ce jeu adoré sur Steam est gratuit, mais il faut faire vite",
-    "link": "https://www.tomsguide.fr/epic-games-store-ce-jeu-adore-sur-steam-est-gratuit-mais-il-faut-faire-vite/",
-    "date": "2026-12-18T07:40:49+00:00",
-    "source": "Tom's Guide",
-    "summary": "Le calendrier de l'Avent d'Epic accélère. Depuis hier, la boutique offre un nouveau jeu chaque jour, et le cadeau du moment est une simulation de vie saluée par plus de 20 000 joueurs sur Steam. Il faut le récupérer…"
+    "title": "40 ans après, on s'aperçoit que la NES peut faire tourner de la 3D et c'est très impressionnant",
+    "link": "https://www.jeuxvideo.com/news/2120853/40-ans-apres-on-s-apercoit-que-la-nes-peut-faire-tourner-de-la-3d-et-c-est-tres-impressionnant.htm",
+    "date": "2026-12-18T07:40:11+00:00",
+    "source": "jeuxvideo.com",
+    "summary": "Un développeur a mis au point un moteur expérimental qui fait tourner un jeu de plateforme en 3D façon Super Mario 64 sur une véritable NES d'origine, quarante ans après sa sortie, sans aucune puce d'accélération."
+   },
+   {
+    "title": "Ce joueur a passé 92 heures à monter niveau 100 sur Path of Exile 2. Au final, il a sacrifié son personnage pour une bonne raison",
+    "link": "https://www.jeuxvideo.com/news/2120871/ce-joueur-a-passe-92-heures-a-monter-niveau-100-sur-path-of-exile-2-au-final-il-a-sacrifie-son-personnage-pour-une-bonne-raison.htm",
+    "date": "2026-12-18T07:40:10+00:00",
+    "source": "jeuxvideo.com",
+    "summary": "Atteindre le niveau 100 sur Path of Exile 2 demande un investissement colossal, mais un joueur vient d'aller encore plus loin en supprimant volontairement son héros au profit de tous les autres joueurs. Après 92 heures…"
    },
    {
     "title": "La vie compliquée des utilisateurs de Windows 10, pourtant 23 € suffisent pour passer à Windows 11",
@@ -38,11 +45,32 @@
     "summary": "Depuis la fin du support officiel de Windows 10, la question de la sécurité se pose plus que jamais. Passer à Windows 11 permet de bénéficier durablement des correctifs de Microsoft, d’autant qu’une licence est…"
    },
    {
-    "title": "Mise à jour surprise pour la PS4, Sony n’abandonne pas sa console",
-    "link": "https://www.tomsguide.fr/mise-a-jour-surprise-pour-la-ps4-sony-nabandonne-pas-sa-console/",
-    "date": "2026-12-17T08:49:02+00:00",
-    "source": "Tom's Guide",
-    "summary": "13 ans après sa sortie, la PlayStation 4 continue de recevoir des mises à jour. Sony vient de déployer une nouvelle version du firmware sur son ancienne console. Celle-ci apporte plusieurs correctifs de sécurité…"
+    "title": "« Ça va être un carnage » : le mode Hardcore de WoW: Forever inquiète déjà les joueurs",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTTZ6dWs1QzNOcTVldk9XRzJkRVRuQkl1dVJWcThBb2g4TGNXS3FpUWZvRzVPa1p4V3R5eUgwWkxjRGdqLUZoTFRKTG9xS0xJQW5ReS1GUEdOdEZUc0ZJZkx5dUt4MC1yYnRBeHV1VWN1c3hmWnFoZ0JwdGtwczdTUzhvU25yS3U5WGUzVGRVU2c5YnRFamtVSF9kMlBkWXFNNVRJYnZzU3RRbTJOMFp1QmxxM3UwbHhtdnFhalYtYnpKRmxoZkI2bg?oc=5",
+    "date": "2026-12-18T07:12:53+00:00",
+    "source": "Blizzard",
+    "summary": "Article de Numerama"
+   },
+   {
+    "title": "Mort définitive et mode solo autonome : World of Warcraft Forever Extrême fixe son rendez-vous à début 2027",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa2RPNm1TSG4yM3dSMnM0Z0Z4WklNWHM3VkJpWHAxR05hV0hlT3R2NTZFejU3amI1RWxmMUx5YTFmcWZDWEZTSFRqMWMtWFFReTFfcjk0TlRVc3FVQzU5SUx5LWQ2bHRhakRhbnNqcnpsWWI5VUhMc1dkc05MckxFREdXNFJSN2Jmc0FDek8tV3F6RUFCNWo5TzZUbXloai03ZmpkeEtUeGZBSG5EQkFNSENaUnVtVmg2X1E?oc=5",
+    "date": "2026-12-18T06:21:00+00:00",
+    "source": "Blizzard",
+    "summary": "Article de Gamekult"
+   },
+   {
+    "title": "[Metacritic] Exclusivités Nintendo Switch 2 : 2025 VS 2026",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CQ0EzVlRIVXRmUWhjZi0wNG1DTHRQVHlGU25JaW5uZTZSSzlsMmVzd2g2SW9ZekVoUXBzbXZqWFRVbnpsRnU0ZWtKLVBnTFk3TmphdEFrLURLYmc?oc=5",
+    "date": "2026-12-17T19:49:00+00:00",
+    "source": "Metacritic",
+    "summary": "Article de Gamekyo.com"
+   },
+   {
+    "title": "Les 19 meilleurs RPG de 2026 selon Metacritic",
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdUdZc3JRT3BwNVZPbW9fLVUtZVhLYnZNWUtEUFA1SURqTmJjNFRON2psSVNqanRldFpQTTRvaENpSzYxNFN2LW5TZ0k1VFM0OV9pUUlEaE1xMmRuOGRZNUFZMUdxTWFvN2pZeEY1VWE5UkZkNUQwRFJFaFJjRFJsWFFESUpMZnZ4?oc=5",
+    "date": "2026-12-17T09:30:27+00:00",
+    "source": "Metacritic",
+    "summary": "Article de World Is Small"
    }
   ],
   "cert": [
@@ -137,10 +165,46 @@
  },
  "report": [
   {
-   "source": "Tom's Guide",
-   "url": "https://www.tomsguide.fr/category/gaming/feed",
+   "source": "jeuxvideo.com",
+   "url": "https://www.jeuxvideo.com/rss/rss-news.xml",
    "ok": true,
-   "items": 50
+   "items": 20
+  },
+  {
+   "source": "Instant Gaming",
+   "url": "https://news.instant-gaming.com/fr/feed",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "source": "Instant Gaming",
+   "url": "https://news.instant-gaming.com/fr/rss",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "source": "Instant Gaming",
+   "url": "https://news.instant-gaming.com/feed",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "source": "Instant Gaming",
+   "url": "https://news.instant-gaming.com/rss",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "source": "Blizzard",
+   "url": "https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q=Blizzard%20(Warcraft%20OR%20Diablo%20OR%20Overwatch%20OR%20Hearthstone)",
+   "ok": true,
+   "items": 100
+  },
+  {
+   "source": "Metacritic",
+   "url": "https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q=Metacritic%20jeu",
+   "ok": true,
+   "items": 100
   },
   {
    "source": "Gameblog",
