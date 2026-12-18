@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:58+00:00",
+ "updated": "2026-12-18T09:59+00:00",
  "sections": {
   "jeux": [
    {
@@ -17,20 +17,6 @@
     "summary": "Keanu Reeves reprendra du service en tant que Johnny Silverhand dans la prochaine série d’animation se déroulant dans l’univers de Cyberpunk 2077. Voici ce qu’il en pense."
    },
    {
-    "title": "Crimson Desert s'offre une nouvelle mise à jour avec des nouveautés gratuites, quoi de neuf ?",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/crimson-desert-mise-a-jour-patch-decembre-2026-728947?utm_source=RSS",
-    "date": "2026-12-18T08:45:06+00:00",
-    "source": "Gameblog",
-    "summary": "Crimson Desert se met à jour avec le patch 2.07.02 sur consoles et PC en cette fin décembre 2026. On a le droit à de gros changement pour une fonctionnalité intéressante, mais aussi quelques correctifs, voici tout ce…"
-   },
-   {
-    "title": "« Ça a surpassé les films » Harry Potter : les premiers avis sur la nouvelle série sont tombés, et ça promet déjà du très lourd",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/harry-potter-serie-hbo-premiers-avis-728946?utm_source=RSS",
-    "date": "2026-12-18T08:34:07+00:00",
-    "source": "Gameblog",
-    "summary": "À une semaine de son lancement, les premiers avis sur la série Harry Potter de HBO sont tombés, et cela n’augure déjà que le meilleur pour les fans des aventures du sorcier."
-   },
-   {
     "title": "Les tarifs de la RAM et des SSD commencent enfin à baisser, avant une nouvelle hausse ?",
     "link": "https://www.tomshardware.fr/les-tarifs-de-la-ram-et-des-ssd-commencent-enfin-a-baisser-avant-une-nouvelle-hausse/",
     "date": "2026-12-18T08:18:00+00:00",
@@ -38,11 +24,25 @@
     "summary": "Les prix de la DRAM et de la mémoire NAND reculent, d'après des sources de l'industrie citées par plusieurs médias. Certains modules DDR5 reviendraient à leur niveau de l'an dernier. Les prix de détail, eux, restent…"
    },
    {
-    "title": "« Les consommateurs ont continué à l’acheter même après les hausses de prix » La PS6 sortira-t-elle en 2027 ? Voici la réponse de PlayStation",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/ps6-sortie-2027-declaration-728939?utm_source=RSS",
-    "date": "2026-12-18T08:13:54+00:00",
-    "source": "Gameblog",
-    "summary": "Quelques rumeurs sur une éventuelle sortie de la PS6 en 2027 continuaient de circuler, alors même que tout convergeait vers un lancement plus tardif. PlayStation ne laisse désormais que peu de place au doute."
+    "title": "Epic Games Store : ce jeu adoré sur Steam est gratuit, mais il faut faire vite",
+    "link": "https://www.tomsguide.fr/epic-games-store-ce-jeu-adore-sur-steam-est-gratuit-mais-il-faut-faire-vite/",
+    "date": "2026-12-18T07:40:49+00:00",
+    "source": "Tom's Guide",
+    "summary": "Le calendrier de l'Avent d'Epic accélère. Depuis hier, la boutique offre un nouveau jeu chaque jour, et le cadeau du moment est une simulation de vie saluée par plus de 20 000 joueurs sur Steam. Il faut le récupérer…"
+   },
+   {
+    "title": "La vie compliquée des utilisateurs de Windows 10, pourtant 23 € suffisent pour passer à Windows 11",
+    "link": "https://www.tomshardware.fr/la-vie-compliquee-des-utilisateurs-de-windows-10-pourtant-23-e-suffisent-pour-passer-a-windows-11/",
+    "date": "2026-12-18T07:36:00+00:00",
+    "source": "Tom's Hardware",
+    "summary": "Depuis la fin du support officiel de Windows 10, la question de la sécurité se pose plus que jamais. Passer à Windows 11 permet de bénéficier durablement des correctifs de Microsoft, d’autant qu’une licence est…"
+   },
+   {
+    "title": "Mise à jour surprise pour la PS4, Sony n’abandonne pas sa console",
+    "link": "https://www.tomsguide.fr/mise-a-jour-surprise-pour-la-ps4-sony-nabandonne-pas-sa-console/",
+    "date": "2026-12-17T08:49:02+00:00",
+    "source": "Tom's Guide",
+    "summary": "13 ans après sa sortie, la PlayStation 4 continue de recevoir des mises à jour. Sony vient de déployer une nouvelle version du firmware sur son ancienne console. Celle-ci apporte plusieurs correctifs de sécurité…"
    }
   ],
   "cert": [
