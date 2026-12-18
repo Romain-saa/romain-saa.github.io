@@ -20,9 +20,20 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "veille.json"
 
 # section, nom de la source, site, adresses du flux (essayées dans l'ordre)
+# Google Actualités sert pour les sujets sans flux officiel (Blizzard, Metacritic)
+GNEWS = "https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q="
+
 SOURCES = [
-    ("jeux", "Tom's Guide", "https://www.tomsguide.fr/",
-     ["https://www.tomsguide.fr/category/gaming/feed"]),
+    ("jeux", "jeuxvideo.com", "https://www.jeuxvideo.com/",
+     ["https://www.jeuxvideo.com/rss/rss-news.xml", "https://www.jeuxvideo.com/rss/rss.xml"]),
+    ("jeux", "Instant Gaming", "https://news.instant-gaming.com/fr",
+     ["https://news.instant-gaming.com/fr/feed", "https://news.instant-gaming.com/fr/rss",
+      "https://news.instant-gaming.com/feed", "https://news.instant-gaming.com/rss"]),
+    ("jeux", "Blizzard", "https://news.blizzard.com/fr-fr",
+     [GNEWS + "Blizzard%20(Warcraft%20OR%20Diablo%20OR%20Overwatch%20OR%20Hearthstone)",
+      "https://blizzardwatch.com/feed/"]),
+    ("jeux", "Metacritic", "https://www.metacritic.com/",
+     [GNEWS + "Metacritic%20jeu"]),
     ("jeux", "Gameblog", "https://www.gameblog.fr/",
      ["https://www.gameblog.fr/rssmap/rss_all.xml"]),
     ("jeux", "Tom's Hardware", "https://www.tomshardware.fr/",
@@ -34,7 +45,7 @@ SOURCES = [
 ]
 
 # nombre d'éléments gardés par section, et maximum par source (pour varier)
-LIMITS = {"jeux": 6, "cert": 6}
+LIMITS = {"jeux": 12, "cert": 6}
 PER_SOURCE = {"jeux": 2, "cert": 6}
 
 # Risques repérés dans le texte des avis du CERT-FR (du plus grave au moins grave)
@@ -97,6 +108,7 @@ def parse_feed(data):
                 "link": it.findtext("link"),
                 "date": it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date"),
                 "summary": it.findtext("description"),
+                "publisher": it.findtext("source"),  # Google Actualités : site d'origine
             })
     else:  # Atom
         for e in root.iter(ATOM + "entry"):
@@ -147,6 +159,11 @@ def main():
                 continue
             for it in raw:
                 title = clean(it["title"])
+                summary = clean(it["summary"], 220)
+                if it.get("publisher"):  # Google Actualités : « Titre - Site »
+                    pub = clean(it["publisher"])
+                    title = re.sub(r"\s+-\s+" + re.escape(pub) + r"$", "", title)
+                    summary = "Article de " + pub
                 link = (it["link"] or "").strip()
                 if not title or not link.startswith("http"):
                     continue
@@ -156,7 +173,7 @@ def main():
                     "link": link,
                     "date": d.isoformat() if d else None,
                     "source": name,
-                    "summary": clean(it["summary"], 220),
+                    "summary": summary,
                 }
                 if section == "cert":
                     entry.update(cert_details(title, it["summary"], link))
