@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-18T10:30+00:00",
+ "updated": "2026-12-18T10:32+00:00",
  "sections": {
   "jeux": [
    {
-    "title": "Prime Video lance sa nouvelle série évènement adaptée d'un classique et ça devrait cartonner",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/prime-video-conte-deux-cites-dispo-728956?utm_source=RSS",
-    "date": "2026-12-18T10:15:20+00:00",
+    "title": "« C’est une si bonne nouvelle » Censuré par Nintendo, ce jeu va enfin pouvoir sortir sur Nintendo Switch 2 dans sa version originale",
+    "link": "https://www.gameblog.fr/jeu-video/ed/news/dispatch-version-non-censuree-nintendo-switch-annoncee-adhoc-728952?utm_source=RSS",
+    "date": "2026-12-18T09:37:49+00:00",
     "source": "Gameblog",
-    "summary": "Prime Video lance une nouvelle série évènement librement adaptée d'un roman à succès. Avec ses décors et son casting 5 étoiles, ça pourrait bien être une excellente surprise."
+    "summary": "Vous avez été déçus de voir Dispatch sortir en version censurée sur Nintendo Switch 1 et 2 ? Dans ce cas, AdHoc a une excellente nouvelle à vous partager en cette fin d’année."
    },
    {
-    "title": "Après 8 ans, le film L'Attaque des Titans donne enfin de ses nouvelles",
-    "link": "https://www.gameblog.fr/jeu-video/ed/news/attaque-des-titans-film-hollywood-728949?utm_source=RSS",
-    "date": "2026-12-18T09:45:53+00:00",
+    "title": "PS5 : l'un des plus gros jeux de janvier 2027 est jouable gratuitement pour tous",
+    "link": "https://www.gameblog.fr/jeu-video/ed/news/stranger-than-heaven-ps5-xbox-series-gemo-gratuite-728950?utm_source=RSS",
+    "date": "2026-12-18T09:32:50+00:00",
     "source": "Gameblog",
-    "summary": "L’Attaque des Titans reviendra sur grand écran dans une adaptation hollywoodienne en live-action. Après 8 ans de silence, le film avance enfin et donne de ses nouvelles."
+    "summary": "L'un des plus gros jeux PS5 et Xbox Series de janvier 2027 est déjà jouable gratuitement dès maintenant et ce n'est pas la seule surprise puisque c'est carrément tout le début du jeu qui est disponible."
    },
    {
     "title": "Les tarifs de la RAM et des SSD commencent enfin à baisser, avant une nouvelle hausse ?",
@@ -57,6 +57,20 @@
     "date": "2026-12-18T06:21:00+00:00",
     "source": "Blizzard",
     "summary": "Article de Gamekult"
+   },
+   {
+    "title": "Square Enix a l'intention de poursuivre sa stratégie multiplateforme",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWVU0cDVsT29iMVdjQXAycjhPaHg4dm5ZRm5qcE5mb3hjbmhwSFRkWVdMNXpXb2JPNFUtM0QyTmhUUl9FUmdPREo0U04wSEJpMDJZal9XRE5mR1B6dWJweFlaV2htLVZOdlRMMUNmb3hHbVNYbW5jSUpkZm9oYkphTHlxWnp5ejdEdXdyc3pMR0FwQVlOSUdyM0s1NFdFRGM1QlpjdTBoeURFSXdISDlJREdOWmhQa0hDaGc?oc=5",
+    "date": "2026-12-18T00:53:00+00:00",
+    "source": "Instant Gaming",
+    "summary": "Article de Instant Gaming News"
+   },
+   {
+    "title": "Stranger Than Heaven : finir l'histoire principale prendra entre 50 et 100 heures",
+    "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcVdXSkhZTTl6c0VZemdNSWVjVjI1MW9GM0hpNDJMSjB3OUQzOG1VcEQ4bmpST2FWVmhyNVVpM3RxZU1IMHkwQXdWcEVKLTJHNVlEWGN2VGpmTUp5d1pESl96SHZKWEwtMTV3bjFBckluelZiT2RVRERtd0pDMGtYaHJsU1hJOVhBMHZjdlI1X05YaHNmY3IwaUJNQTlwSG5GLTNGa25kMy1qVENGRG5jYkM2T3ExYWtOZ1VtdW9PdjVucVFyVW1vUVpiQnFDTWhYMHRLR3IxS29DNkJYWmE2VDFldlRKRlo3dUZ3OUFyYVJyMFpMTkdPZ0lB?oc=5",
+    "date": "2026-12-18T00:15:00+00:00",
+    "source": "Instant Gaming",
+    "summary": "Article de Instant Gaming News"
    },
    {
     "title": "[Metacritic] Exclusivités Nintendo Switch 2 : 2025 VS 2026",
@@ -172,27 +186,9 @@
   },
   {
    "source": "Instant Gaming",
-   "url": "https://news.instant-gaming.com/fr/feed",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
-   "source": "Instant Gaming",
-   "url": "https://news.instant-gaming.com/fr/rss",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
-   "source": "Instant Gaming",
-   "url": "https://news.instant-gaming.com/feed",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
-   "source": "Instant Gaming",
-   "url": "https://news.instant-gaming.com/rss",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "url": "https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q=%22Instant%20Gaming%22",
+   "ok": true,
+   "items": 100
   },
   {
    "source": "Blizzard",
