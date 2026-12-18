@@ -11,245 +11,371 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* ===== FOND : L'ESPACE ===== */
-    .page-bg.space {
-      background:
-        radial-gradient(ellipse 60% 45% at 18% 25%, rgba(88, 60, 180, 0.28), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 85% 70%, rgba(20, 120, 170, 0.22), transparent 70%),
-        radial-gradient(ellipse 40% 30% at 60% 15%, rgba(190, 70, 140, 0.14), transparent 70%),
-        #04050b;
-    }
+    /* Polices libres (OFL) : Cinzel pour les titres, EB Garamond pour le texte */
+    @font-face { font-family: "Cinzel"; src: url("fonts/cinzel-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Garamond"; src: url("fonts/garamond-400.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Garamond"; src: url("fonts/garamond-400i.woff2") format("woff2"); font-style: italic; font-display: swap; }
 
-    #stars {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+    /* Ambiance : pièce sombre éclairée à la bougie */
+    .page-bg.candle {
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 45%, rgba(255, 170, 70, 0.16), transparent 70%),
+        radial-gradient(ellipse 90% 70% at 50% 60%, rgba(90, 45, 15, 0.35), transparent 75%),
+        #0b0805;
     }
 
     .about {
-      flex: 1;
+      max-width: 1180px;
+      padding-top: calc(var(--nav-height) + 36px);
+    }
+
+    .about .page-head { margin-bottom: 26px; }
+
+    /* ===== LE GRIMOIRE ===== */
+    .book {
+      position: relative;
+      padding: 44px 16px 16px;
+      border: 2px solid #8a6a2f;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(255, 210, 140, 0.06), transparent 30%),
+        linear-gradient(135deg, #3b2414, #26160b 60%, #1c1008);
+      box-shadow:
+        inset 0 0 0 4px #1a0f07,
+        inset 0 0 0 5px rgba(201, 162, 74, 0.45),
+        0 30px 70px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(255, 150, 50, 0.08);
+    }
+
+    /* coins dorés */
+    .book::before, .book::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 2px solid #c9a24a;
+      pointer-events: none;
+    }
+    .book::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+    .book::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+
+    /* onglets en haut, comme dans le jeu */
+    .tabs {
+      position: absolute;
+      top: 10px;
+      left: 40px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: none;
-      padding: calc(var(--nav-height) + 40px) 16px 50px;
+      gap: 6px;
+    }
+
+    .tab {
+      padding: 6px 16px 5px;
+      border: 1px solid #8a6a2f;
+      border-bottom: 0;
+      border-radius: 7px 7px 0 0;
+      background: linear-gradient(180deg, #5a2a18, #3a190c);
+      color: #d9b86a;
+      font-family: "Cinzel", serif;
+      font-size: 0.82em;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .tab:hover { color: #ffe2a0; }
+
+    .tab[aria-selected="true"] {
+      background: linear-gradient(180deg, #8a3d1f, #5a2a18);
+      color: #fff1c9;
+      transform: translateY(-3px);
+      box-shadow: 0 -4px 14px rgba(255, 170, 70, 0.25);
+    }
+
+    /* la double page */
+    .spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      perspective: 2200px;
+    }
+
+    .page {
+      position: relative;
+      min-height: 470px;
+      padding: 34px 38px 60px;
+      color: #3b2a17;
+      font-family: "Garamond", Georgia, serif;
+      font-size: 1.08em;
+      background:
+        radial-gradient(ellipse at 50% 40%, #f4e6c3, #e6d1a0 65%, #d2b47c);
       overflow: hidden;
     }
 
-    .about .page-head { margin-bottom: 10px; }
-    .about .page-head .subtitle { color: var(--text-muted); }
+    /* ombre vers la reliure */
+    .page.left  { border-radius: 6px 2px 2px 6px; box-shadow: inset -26px 0 30px -18px rgba(60, 30, 5, 0.55), inset 0 0 40px rgba(120, 80, 30, 0.25); }
+    .page.right { border-radius: 2px 6px 6px 2px; box-shadow: inset 26px 0 30px -18px rgba(60, 30, 5, 0.55), inset 0 0 40px rgba(120, 80, 30, 0.25); }
 
-    /* ===== LE SYSTÈME SOLAIRE (vue inclinée, calculée en JavaScript) ===== */
-    .system {
-      --size: min(92vw, 860px);
-      position: relative;
-      width: var(--size);
-      height: calc(var(--size) * 0.5);
-      margin: 20px 0 10px;
-    }
-
-    .orbit {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: var(--r);
-      height: calc(var(--r) * 0.36 * 2);   /* ellipse : même rapport que dans le script */
-      transform: translate(-50%, -50%);
-      border: 1px solid rgba(180, 200, 255, 0.14);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .body {
-      position: absolute;
-      left: 0;
-      top: 0;
-      will-change: transform;
-    }
-
-    /* ===== PLANÈTES ===== */
-    .planet {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: calc(var(--p) * var(--boost, 1));
-      height: calc(var(--p) * var(--boost, 1));
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: var(--skin);
-      box-shadow:
-        inset calc(var(--p) * -0.18) calc(var(--p) * -0.12) calc(var(--p) * 0.3) rgba(0, 0, 0, 0.75),
-        0 0 calc(var(--p) * 0.5) var(--glow);
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      transition: scale 0.3s, box-shadow 0.3s;
-    }
-
-    .planet:hover,
-    .planet:focus-visible,
-    .planet.active {
-      scale: 1.2;
-      box-shadow:
-        inset calc(var(--p) * -0.18) calc(var(--p) * -0.12) calc(var(--p) * 0.3) rgba(0, 0, 0, 0.7),
-        0 0 calc(var(--p) * 0.9) var(--glow);
-    }
-
-    .planet:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
-
-    .planet .label {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%);
-      color: #dfe6f5;
-      font-family: inherit;
-      font-size: 0.9em;
-      font-weight: 600;
-      white-space: nowrap;
-      text-shadow: 0 1px 6px #000;
-      pointer-events: none;
-    }
-
-    /* anneau de la planète « formation » */
-    .ring::after {
+    /* cadre doré fin à l'intérieur des pages */
+    .page::before {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 190%;
-      height: 46%;
-      border: 3px solid rgba(214, 190, 255, 0.55);
-      border-top-color: transparent;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) rotate(-18deg);
+      inset: 12px;
+      border: 1px solid rgba(138, 106, 47, 0.45);
+      border-radius: 3px;
       pointer-events: none;
     }
 
-    /* ===== LE SOLEIL (moi) ===== */
-    .sun-body {
+    .page h2 {
+      margin: 0 0 14px;
+      color: #5a2d0c;
+      font-family: "Cinzel", serif;
+      font-size: 1.45em;
+      font-weight: 700;
+    }
+
+    .page h2::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, rgba(138, 106, 47, 0.8), transparent);
+    }
+
+    .txt { margin: 0 0 20px; line-height: 1.6; }
+
+    .txt::first-letter {
+      float: left;
+      margin: 4px 8px 0 0;
+      color: #8a3d1f;
+      font-family: "Cinzel", serif;
+      font-size: 2.7em;
+      line-height: 0.85;
+    }
+
+    .spells {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .spells li { display: flex; align-items: center; gap: 12px; }
+
+    /* une info = une icône façon sort du grimoire */
+    .sicon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border: 2px solid #c9a24a;
+      border-radius: 6px;
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff 10%), color-mix(in srgb, var(--c) 70%, #000) 80%);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 -6px 10px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(60, 30, 5, 0.4);
+      color: #fff;
+    }
+
+    .sicon svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7)); }
+
+    .sname b { display: block; color: #2b1d10; font-weight: 400; font-size: 1.02em; line-height: 1.2; }
+    .sname small { display: block; color: #7a5c3a; font-style: italic; font-size: 0.85em; }
+
+    /* numéro de page et flèches, en bas à droite */
+    .pager {
+      position: absolute;
+      right: 34px;
+      bottom: 24px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b4a26;
+      font-family: "Garamond", serif;
+      font-size: 0.95em;
+    }
+
+    .pager button {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #8a6a2f;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #8a3d1f, #5a2a18);
+      color: #ffe2a0;
+      cursor: pointer;
+    }
+
+    .pager button:disabled { opacity: 0.35; cursor: default; }
+    .pager button svg { width: 15px; height: 15px; }
+
+    /* feuille qui se tourne */
+    .leaf {
+      position: absolute;
+      top: 0;
       left: 50%;
-      top: 50%;
-      z-index: 50;
+      z-index: 4;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      visibility: hidden;
     }
 
-    .sun {
-      --p: calc(var(--size) * 0.15);
-      background: radial-gradient(circle at 40% 38%, #fff7d6 0%, #ffd56a 30%, #ff9f1c 62%, #e0560b 100%);
+    .leaf.moving { transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.25, 1); }
+
+    .leaf .face {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+      backface-visibility: hidden;
+    }
+
+    .leaf .back { transform: rotateY(180deg); }
+
+    /* ombre qui passe sur la feuille pendant qu'elle tourne */
+    .leaf .face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(60, 30, 5, 0.35), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.85s;
+    }
+    .leaf.moving .face::after { opacity: 1; }
+
+
+    /* ===== COUVERTURE (livre fermé au départ) ===== */
+    .stage { position: relative; perspective: 2000px; }
+
+    .cover {
+      position: relative;
+      display: block;
+      width: min(440px, 86vw);
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 6px 14px 14px 6px;
+      background:
+        radial-gradient(ellipse at 45% 35%, rgba(255, 200, 120, 0.12), transparent 60%),
+        linear-gradient(90deg, #1c0f07 0 7%, #3a1c0d 7% 9%, transparent 9%),
+        linear-gradient(135deg, #5a2a14, #3a1a0b 55%, #2a1208);
       box-shadow:
-        0 0 40px 10px rgba(255, 170, 40, 0.55),
-        0 0 120px 40px rgba(255, 120, 20, 0.25);
-      animation: pulse 5s ease-in-out infinite;
+        inset 0 0 0 10px rgba(0, 0, 0, 0.15),
+        inset 0 0 60px rgba(0, 0, 0, 0.55),
+        12px 18px 0 -4px #d9c08a,
+        12px 18px 0 -2px #8a6a2f,
+        0 30px 60px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(255, 150, 50, 0.1);
+      color: #e2c06a;
+      font-family: "Cinzel", serif;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
 
-    .sun:hover, .sun:focus-visible, .sun.active {
-      scale: 1.08;
+    .cover:hover,
+    .cover:focus-visible {
+      transform: rotateY(-8deg);
       box-shadow:
-        0 0 50px 14px rgba(255, 180, 50, 0.7),
-        0 0 150px 50px rgba(255, 120, 20, 0.3);
+        inset 0 0 0 10px rgba(0, 0, 0, 0.15),
+        inset 0 0 60px rgba(0, 0, 0, 0.5),
+        12px 18px 0 -4px #d9c08a,
+        12px 18px 0 -2px #8a6a2f,
+        0 30px 60px rgba(0, 0, 0, 0.7),
+        0 0 110px rgba(255, 160, 60, 0.22);
+      outline: none;
     }
 
-    .sun .name {
-      color: #4a1c00;
-      font-family: inherit;
-      font-size: clamp(0.85em, calc(var(--size) * 0.024), 1.15em);
-      font-weight: 800;
+    /* double cadre doré */
+    .cover::before,
+    .cover::after {
+      content: "";
+      position: absolute;
+      border: 2px solid #b8913f;
+      border-radius: 4px;
       pointer-events: none;
     }
+    .cover::before { inset: 22px 22px 22px 44px; }
+    .cover::after { inset: 30px 30px 30px 52px; border-width: 1px; opacity: 0.6; }
 
-    @keyframes pulse {
-      50% { box-shadow: 0 0 55px 16px rgba(255, 170, 40, 0.6), 0 0 140px 50px rgba(255, 120, 20, 0.28); }
-    }
-
-    /* ===== CARTE D'INFORMATION ===== */
-    .hint {
-      margin: 6px 0 0;
-      color: var(--text-muted);
-      font-size: 0.92em;
+    .cover-inner {
+      position: absolute;
+      inset: 0 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
       text-align: center;
     }
 
-    .info {
-      --c: #38bdf8;
-      position: relative;
-      width: min(560px, 100%);
-      margin-top: 8px;
-      padding: 22px 24px 20px;
-      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-      border-radius: 16px;
-      background: rgba(10, 12, 24, 0.78);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 40px color-mix(in srgb, var(--c) 22%, transparent), 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    .emblem {
+      display: grid;
+      place-items: center;
+      width: 96px;
+      height: 96px;
+      border: 2px solid #c9a24a;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #7a3a18, #3a1a0b);
+      box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 170, 70, 0.25);
+      font-size: 2.6em;
+      color: #f0d080;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
-    .info[hidden] { display: none; }
+    .cover-title { font-size: 1.05em; letter-spacing: 4px; color: #c9a24a; }
+    .cover-name { font-size: 1.65em; line-height: 1.25; color: #f0d080; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
+    .cover-rule {
+      width: 55%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a24a, transparent);
+    }
+
+    /* ouverture */
+    .cover.opening {
+      transition: transform 0.9s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.9s ease-in;
+      transform: rotateY(-120deg);
+      opacity: 0;
+    }
+
+    .book[hidden] { display: none; }
+
+    .book.appear { animation: book-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    @keyframes book-in {
+      from { opacity: 0; transform: scale(0.94); }
       to   { opacity: 1; transform: none; }
     }
 
-    .info h2 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 10px;
-      color: #fff;
-      font-size: 1.25em;
+    @media (max-width: 860px) {
+      .spread { grid-template-columns: 1fr; gap: 10px; }
+      .page { min-height: 0; padding: 28px 24px 30px; }
+      .page.left, .page.right { border-radius: 6px; box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.3); }
+      .page.right { padding-bottom: 64px; }
+      .leaf { display: none; }
+      .tabs { left: 12px; right: 12px; gap: 4px; }
+      .tab { flex: 1; padding: 6px 2px 5px; font-size: 0.66em; letter-spacing: 0; }
+      .book { padding: 44px 10px 10px; }
     }
 
-    .info h2::before {
-      content: "";
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--c);
-      box-shadow: 0 0 12px var(--c);
-    }
-
-    .info p {
-      margin: 0;
-      color: #cfd6e4;
-      line-height: 1.65;
-    }
-
-    .info-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 50%;
-      background: transparent;
-      color: #cfd6e4;
-      font-size: 1.1em;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .info-close:hover { border-color: var(--c); color: var(--c); }
-
-    @media (max-width: 600px) {
-      .system { --size: 96vw; height: calc(var(--size) * 0.66); }
-      .planet:not(.sun) { --boost: 1.6; }
-      .planet .label { font-size: 0.72em; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sun { animation: none; }
+    @media (max-width: 480px) {
+      .spells { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
 
-<div class="page-bg space" aria-hidden="true"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
+<div class="page-bg candle" aria-hidden="true"></div>
 
 <nav class="navbar" aria-label="Navigation principale">
   <ul class="nav-links" id="navLinks">
@@ -273,61 +399,47 @@
     <h1 class="neon">À propos de moi</h1>
   </header>
 
-  <div class="system" id="system">
-    <div class="orbit" style="--r:32%"></div>
-    <div class="orbit" style="--r:50%"></div>
-    <div class="orbit" style="--r:68%"></div>
-    <div class="orbit" style="--r:84%"></div>
-    <div class="orbit" style="--r:99%"></div>
+  <div class="stage">
+  <button type="button" class="cover" id="cover" aria-label="Ouvrir le grimoire">
+    <span class="cover-inner">
+      <span class="cover-title">Grimoire</span>
+      <span class="cover-rule"></span>
+      <span class="emblem" aria-hidden="true">R</span>
+      <span class="cover-rule"></span>
+      <span class="cover-name">Romain<br>Luypaerts</span>
+    </span>
+  </button>
 
-    <div class="body sun-body">
-      <button type="button" class="planet sun" data-key="moi" aria-label="Qui je suis">
-        <span class="name">Romain</span>
-      </button>
-    </div>
+  <div class="book" id="book" hidden>
+    <div class="tabs" role="tablist" aria-label="Chapitres"><button type="button" class="tab" data-i="0" role="tab">Romain</button><button type="button" class="tab" data-i="1" role="tab">Parcours</button><button type="button" class="tab" data-i="2" role="tab">Formation</button><button type="button" class="tab" data-i="3" role="tab">Passions</button></div>
 
-    <div class="body" data-r="32" data-t="26" data-a="0.9">
-      <button type="button" class="planet" data-key="ambulancier"
-              style="--p:calc(var(--size)*0.052); --skin:radial-gradient(circle at 35% 30%, #ffb199, #e0503a 55%, #7a1f14); --glow:rgba(255,90,60,.45)">
-        <span class="label">Ambulancier</span>
-      </button>
-    </div>
+    <div class="spread">
+      <section class="page left" id="pageL" aria-live="polite"></section>
+      <section class="page right" id="pageR"></section>
 
-    <div class="body" data-r="50" data-t="38" data-a="3.6">
-      <button type="button" class="planet" data-key="info"
-              style="--p:calc(var(--size)*0.066); --skin:radial-gradient(circle at 35% 30%, #b9f0ff, #2f8fe0 45%, #1a7a5a 70%, #0b2a4a); --glow:rgba(60,170,255,.45)">
-        <span class="label">L'informatique</span>
-      </button>
-    </div>
+      <div class="leaf" id="leaf" aria-hidden="true">
+        <div class="face front page right"></div>
+        <div class="face back page left"></div>
+      </div>
 
-    <div class="body" data-r="68" data-t="52" data-a="5.4">
-      <button type="button" class="planet ring" data-key="formation"
-              style="--p:calc(var(--size)*0.074); --skin:radial-gradient(circle at 35% 30%, #f1dcff, #9b6bf0 50%, #3c1f7a); --glow:rgba(160,110,255,.45)">
-        <span class="label">Ma formation</span>
-      </button>
-    </div>
-
-    <div class="body" data-r="84" data-t="66" data-a="2.2">
-      <button type="button" class="planet" data-key="synchro"
-              style="--p:calc(var(--size)*0.06); --skin:radial-gradient(circle at 35% 30%, #c8ffe9, #22c39a 50%, #0b5a48); --glow:rgba(40,220,170,.4)">
-        <span class="label">Synchro Bus</span>
-      </button>
-    </div>
-
-    <div class="body" data-r="99" data-t="84" data-a="4.4">
-      <button type="button" class="planet" data-key="passions"
-              style="--p:calc(var(--size)*0.088); --skin:repeating-linear-gradient(170deg, rgba(0,0,0,0) 0 9%, rgba(120,50,0,.25) 9% 14%), radial-gradient(circle at 35% 30%, #ffe2a8, #f29a2e 50%, #8a3d06); --glow:rgba(255,160,50,.45)">
-        <span class="label">Mes passions</span>
-      </button>
+      <div class="pager">
+        <span>Page <span id="num">1</span> / 4</span>
+        <button type="button" id="prev" aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" id="next" aria-label="Page suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
     </div>
   </div>
-
-  <article class="info" id="info" hidden aria-live="polite">
-    <button type="button" class="info-close" id="infoClose" aria-label="Fermer">✕</button>
-    <h2 id="infoTitle"></h2>
-    <p id="infoText"></p>
-  </article>
+  </div>
 </main>
+
+<template id="p0L"><h2>Romain Luypaerts</h2><p class="txt">Je m&#x27;appelle Romain, j&#x27;ai 30 ans. Je suis alternant en BTS SIO option SISR : je me forme au métier de technicien systèmes et réseaux.</p><ul class="spells"><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></span><span class="sname"><b>30 ans</b><small>Âge</small></span></li><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="sname"><b>BTS SIO SISR</b><small>En cours</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" /></svg></span><span class="sname"><b>Synchro Bus</b><small>Alternance</small></span></li><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span><span class="sname"><b>ECORIS Chambéry</b><small>École</small></span></li></ul></template>
+<template id="p0R"><h2>Savoir-être</h2><ul class="spells"><li><span class="sicon" style="--c:#c2492f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg></span><span class="sname"><b>Sang-froid</b><small>Passif</small></span></li><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg></span><span class="sname"><b>Rigueur des procédures</b><small>Passif</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="sname"><b>Écoute</b><small>Passif</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></span><span class="sname"><b>Sens du service</b><small>Passif</small></span></li><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span><span class="sname"><b>Curiosité</b><small>Passif</small></span></li><li><span class="sicon" style="--c:#8a6a2f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg></span><span class="sname"><b>Organisation et autonomie</b><small>Passif</small></span></li></ul></template>
+<template id="p1L"><h2>Ambulancier</h2><p class="txt">Avant l&#x27;informatique, j&#x27;ai été ambulancier pendant cinq ans. Ce métier m&#x27;a appris à garder mon calme dans les situations d&#x27;urgence, à suivre des procédures strictes et à être à l&#x27;écoute des personnes. Je m&#x27;en sers aujourd&#x27;hui au quotidien, notamment dans le support aux utilisateurs.</p><ul class="spells"><li><span class="sicon" style="--c:#c2492f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 10H6" /><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14" /><path d="M8 8v4" /><path d="M9 18h6" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg></span><span class="sname"><b>5 ans</b><small>Expérience</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg></span><span class="sname"><b>Diplômé d&#x27;État</b><small>Ambulancier</small></span></li><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 18v-6a5 5 0 1 1 10 0v6" /><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /><path d="M21 12h1" /><path d="M18.5 4.5 18 5" /><path d="M2 12h1" /><path d="M12 2v1" /><path d="m4.929 4.929.707.707" /><path d="M12 12v6" /></svg></span><span class="sname"><b>Urgences</b><small>Garder son calme</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></span><span class="sname"><b>Écoute des patients</b><small>Relation humaine</small></span></li></ul></template>
+<template id="p1R"><h2>L&#x27;informatique</h2><p class="txt">Je m&#x27;intéresse aux ordinateurs depuis l&#x27;enfance : j&#x27;ai toujours aimé comprendre comment ils fonctionnent, tester et bidouiller. Plusieurs personnes de mon entourage travaillent dans ce domaine, ce qui m&#x27;a encouragé à en faire mon métier.</p><ul class="spells"><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></span><span class="sname"><b>Depuis l&#x27;enfance</b><small>Passion</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></span><span class="sname"><b>Tester, bidouiller</b><small>Comprendre</small></span></li><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg></span><span class="sname"><b>Mon entourage</b><small>Inspiration</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="sname"><b>Reconversion</b><small>2025</small></span></li></ul></template>
+<template id="p2L"><h2>BTS SIO option SISR</h2><p class="txt">En septembre 2025, j&#x27;ai commencé un BTS SIO option SISR en alternance à ECORIS Chambéry. Je pensais avoir de bonnes bases, mais la formation m&#x27;a montré à quel point le domaine est vaste. J&#x27;y développe des compétences en systèmes et réseaux et, surtout, une méthode pour continuer à apprendre par moi-même.</p><ul class="spells"><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="sname"><b>Septembre 2025</b><small>Début du BTS</small></span></li><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span><span class="sname"><b>ECORIS Chambéry</b><small>École</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg></span><span class="sname"><b>Systèmes et réseaux</b><small>Spécialité</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span><span class="sname"><b>Apprendre seul</b><small>Méthode</small></span></li></ul></template>
+<template id="p2R"><h2>Synchro Bus</h2><p class="txt">Chez Synchro Bus, je travaille en tant que technicien informatique : installation, maintenance et gestion des infrastructures réseau. J&#x27;interviens sur les différents sites et dépôts de l&#x27;entreprise.</p><ul class="spells"><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" /><path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg></span><span class="sname"><b>Support utilisateurs</b><small>Téléphone et sur place</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg></span><span class="sname"><b>GLPI</b><small>Tickets et inventaire</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg></span><span class="sname"><b>Switchs et baies</b><small>Installation, brassage</small></span></li><li><span class="sicon" style="--c:#c2492f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><span class="sname"><b>PoE</b><small>Bornes Wi-Fi, caméras</small></span></li><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></svg></span><span class="sname"><b>Sites et dépôts</b><small>Interventions</small></span></li><li><span class="sicon" style="--c:#8a6a2f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span><span class="sname"><b>Comptes et accès</b><small>Arrivées, départs, 2FA</small></span></li></ul></template>
+<template id="p3L"><h2>Jeux vidéo</h2><p class="txt">Le jeu vidéo, avant tout : je joue beaucoup aux jeux Blizzard et je suis l&#x27;actualité du jeu et du matériel. C&#x27;est d&#x27;ailleurs un des thèmes de ma veille.</p><ul class="spells"><li><span class="sicon" style="--c:#3b78c4"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span><span class="sname"><b>Jeux Blizzard</b><small>Mes jeux favoris</small></span></li><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 18h-5" /><path d="M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></svg></span><span class="sname"><b>Actu jeux et matériel</b><small>Dans ma veille</small></span></li><li><span class="sicon" style="--c:#2e9c78"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></span><span class="sname"><b>Matériel PC</b><small>Suivi de l&#x27;actu</small></span></li></ul></template>
+<template id="p3R"><h2>Collection</h2><p class="txt">Je collectionne les figurines Dragon Ball Z : c&#x27;est ma collection qu&#x27;on voit sur la page d&#x27;accueil. Et je reste fan de Pokémon.</p><ul class="spells"><li><span class="sicon" style="--c:#c0843a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg></span><span class="sname"><b>Figurines Dragon Ball Z</b><small>Collection</small></span></li><li><span class="sicon" style="--c:#7b5cd6"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m13 19 6-6" /><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /><path d="m16 16 4 4" /><path d="m19 21 2-2" /><path d="m5 14 4 4" /><path d="m5 21-2-2" /><path d="M7.5 16.5 4 20" /></svg></span><span class="sname"><b>Pokémon</b><small>Fan</small></span></li></ul></template>
 
 <footer>
   <p>&copy; 2026 Romain Luypaerts</p>
@@ -338,143 +450,107 @@
 </footer>
 
 <script src="menu.js"></script>
-
 <script>
-  // Ce que dit chaque planète
-  const INFOS = {
-    moi: {
-      color: "#ffb02e",
-      title: "Qui je suis",
-      text: "Je m'appelle Romain, j'ai 30 ans. Je suis alternant en BTS SIO option SISR : je me forme au métier de technicien systèmes et réseaux."
-    },
-    ambulancier: {
-      color: "#ff6b4a",
-      title: "Mon ancien métier : ambulancier",
-      text: "Avant l'informatique, j'ai été ambulancier pendant cinq ans. Ce métier m'a appris à garder mon calme dans les situations d'urgence, à suivre des procédures strictes et à être à l'écoute des personnes. Je m'en sers aujourd'hui au quotidien, notamment dans le support aux utilisateurs."
-    },
-    info: {
-      color: "#3fa9ff",
-      title: "Pourquoi l'informatique",
-      text: "Je m'intéresse aux ordinateurs depuis l'enfance : j'ai toujours aimé comprendre comment ils fonctionnent, tester et bidouiller. Plusieurs personnes de mon entourage travaillent dans ce domaine, ce qui m'a encouragé à en faire mon métier."
-    },
-    formation: {
-      color: "#a77bff",
-      title: "Ma formation",
-      text: "En septembre 2025, j'ai commencé un BTS SIO option SISR en alternance à ECORIS Chambéry. Je pensais avoir de bonnes bases, mais la formation m'a montré à quel point le domaine est vaste. J'y développe des compétences en systèmes et réseaux et, surtout, une méthode pour continuer à apprendre par moi-même."
-    },
-    synchro: {
-      color: "#2fd3a6",
-      title: "Mon alternance chez Synchro Bus",
-      text: "Chez Synchro Bus, je travaille en tant que technicien informatique : installation, maintenance et gestion des infrastructures réseau."
-    },
-    passions: {
-      color: "#ffa53a",
-      title: "Mes passions",
-      text: "Le jeu vidéo, avant tout : je joue beaucoup aux jeux Blizzard et je suis l'actualité du jeu et du matériel. Je collectionne aussi les figurines Dragon Ball Z, et je reste fan de Pokémon."
-    }
-  };
-
-  const system = document.getElementById("system");
-  const info = document.getElementById("info");
-  const infoTitle = document.getElementById("infoTitle");
-  const infoText = document.getElementById("infoText");
-  const planets = document.querySelectorAll(".planet");
-
-  function openInfo(btn) {
-    const d = INFOS[btn.dataset.key];
-    planets.forEach((p) => p.classList.toggle("active", p === btn));
-    info.style.setProperty("--c", d.color);
-    infoTitle.textContent = d.title;
-    infoText.textContent = d.text;
-    info.hidden = false;
-    paused = true;
-    // relance l'animation d'apparition
-    info.style.animation = "none"; info.offsetHeight; info.style.animation = "";
-  }
-
-  function closeInfo() {
-    info.hidden = true;
-    planets.forEach((p) => p.classList.remove("active"));
-    paused = false;
-  }
-
-  // Mouvement des planètes sur des ellipses (vue inclinée)
-  const K = 0.36; // aplatissement des orbites, identique au CSS
-  const bodies = [...document.querySelectorAll(".body[data-r]")].map((el) => ({
-    el,
-    r: +el.dataset.r / 100,          // rayon en part de la largeur
-    speed: (Math.PI * 2) / +el.dataset.t,
-    a: +el.dataset.a
-  }));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let paused = false;
-  let last = performance.now();
-
-  function place() {
-    const w = system.clientWidth, h = system.clientHeight;
-    for (const b of bodies) {
-      const x = w / 2 + Math.cos(b.a) * b.r * w / 2;
-      const y = h / 2 + Math.sin(b.a) * b.r * w / 2 * K;
-      const depth = Math.sin(b.a);                 // -1 = derrière, 1 = devant
-      const scale = 0.82 + 0.18 * (depth + 1) / 2; // plus petite au fond
-      b.el.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-      b.el.style.zIndex = depth > 0 ? 60 + Math.round(depth * 10) : 40 + Math.round(depth * 10);
-      b.el.style.filter = `brightness(${0.75 + 0.25 * (depth + 1) / 2})`;
-    }
-  }
-
-  function tick(now) {
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    if (!paused && !reduce) bodies.forEach((b) => { b.a += b.speed * dt; });
-    place();
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  planets.forEach((btn) => btn.addEventListener("click", () => {
-    btn.classList.contains("active") ? closeInfo() : openInfo(btn);
-  }));
-  document.getElementById("infoClose").addEventListener("click", closeInfo);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
-
-  // Ciel étoilé qui scintille doucement
-  const canvas = document.getElementById("stars");
-  const ctx = canvas.getContext("2d");
+  // ===== Grimoire : onglets, flèches et pages qui se tournent =====
+  const N = 4;
+  const pageL = document.getElementById("pageL");
+  const pageR = document.getElementById("pageR");
+  const leaf = document.getElementById("leaf");
+  const front = leaf.querySelector(".front");
+  const back = leaf.querySelector(".back");
+  const tabs = document.querySelectorAll(".tab");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const num = document.getElementById("num");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let stars = [];
+  let cur = 0, busy = false;
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(innerWidth * innerHeight / 3500);
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      r: Math.random() * 1.2 + 0.2,
-      a: Math.random() * Math.PI * 2,
-      s: 0.4 + Math.random() * 1.2
-    }));
+  const L = (i) => document.getElementById(`p${i}L`).innerHTML;
+  const R = (i) => document.getElementById(`p${i}R`).innerHTML;
+
+  function ui() {
+    tabs.forEach((t, k) => t.setAttribute("aria-selected", String(k === cur)));
+    num.textContent = cur + 1;
+    prev.disabled = cur === 0;
+    next.disabled = cur === N - 1;
   }
 
-  function draw(t) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const st of stars) {
-      const o = calm ? 0.7 : 0.35 + 0.65 * Math.abs(Math.sin(st.a + t / 1000 * st.s));
-      ctx.globalAlpha = o;
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fill();
+  function show(i) {
+    pageL.innerHTML = L(i);
+    pageR.innerHTML = R(i);
+  }
+
+  function go(j) {
+    if (busy || j === cur || j < 0 || j >= N) return;
+    const i = cur;
+    cur = j;
+    ui();
+
+    // pas d'animation sur téléphone ou si l'utilisateur la désactive
+    if (calm || getComputedStyle(leaf).display === "none") {
+      show(j);
+      const top = document.getElementById("book").getBoundingClientRect().top;
+      if (top < 0) document.getElementById("book").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      return;
     }
-    if (!calm) requestAnimationFrame(draw);
+
+    busy = true;
+    const forward = j > i;
+    leaf.classList.remove("moving");
+
+    if (forward) {
+      front.innerHTML = R(i);   // la page de droite actuelle se soulève…
+      back.innerHTML = L(j);    // …et son dos devient la nouvelle page de gauche
+      pageR.innerHTML = R(j);
+      leaf.style.transform = "rotateY(0deg)";
+    } else {
+      front.innerHTML = R(j);
+      back.innerHTML = L(i);
+      pageL.innerHTML = L(j);
+      leaf.style.transform = "rotateY(-180deg)";
+    }
+
+    leaf.style.visibility = "visible";
+    leaf.offsetWidth; // applique la position de départ
+    leaf.classList.add("moving");
+    leaf.style.transform = forward ? "rotateY(-180deg)" : "rotateY(0deg)";
+
+    leaf.addEventListener("transitionend", function done(e) {
+      if (e.propertyName !== "transform") return;
+      leaf.removeEventListener("transitionend", done);
+      if (forward) pageL.innerHTML = L(j); else pageR.innerHTML = R(j);
+      leaf.style.visibility = "hidden";
+      leaf.classList.remove("moving");
+      busy = false;
+    });
   }
 
-  resize();
-  addEventListener("resize", resize);
-  requestAnimationFrame(draw);
+  tabs.forEach((t) => t.addEventListener("click", () => go(+t.dataset.i)));
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea") || document.getElementById("book").hidden) return;
+    if (e.key === "ArrowRight") go(cur + 1);
+    if (e.key === "ArrowLeft") go(cur - 1);
+  });
+
+  // Ouverture du grimoire
+  const cover = document.getElementById("cover");
+  const book = document.getElementById("book");
+  cover.addEventListener("click", () => {
+    const open = () => {
+      cover.hidden = true;
+      book.hidden = false;
+      book.classList.add("appear");
+      tabs[0].focus({ preventScroll: true });
+    };
+    if (calm) { open(); return; }
+    cover.classList.add("opening");
+    setTimeout(open, 700);
+  });
+
+  show(0);
+  ui();
 </script>
 
 </body>
