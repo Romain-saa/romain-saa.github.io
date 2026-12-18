@@ -27,8 +27,7 @@ SOURCES = [
     ("jeux", "jeuxvideo.com", "https://www.jeuxvideo.com/",
      ["https://www.jeuxvideo.com/rss/rss-news.xml", "https://www.jeuxvideo.com/rss/rss.xml"]),
     ("jeux", "Instant Gaming", "https://news.instant-gaming.com/fr",
-     ["https://news.instant-gaming.com/fr/feed", "https://news.instant-gaming.com/fr/rss",
-      "https://news.instant-gaming.com/feed", "https://news.instant-gaming.com/rss"]),
+     [GNEWS + "%22Instant%20Gaming%22"]),  # pas de flux RSS officiel
     ("jeux", "Blizzard", "https://news.blizzard.com/fr-fr",
      [GNEWS + "Blizzard%20(Warcraft%20OR%20Diablo%20OR%20Overwatch%20OR%20Hearthstone)",
       "https://blizzardwatch.com/feed/"]),
@@ -47,6 +46,9 @@ SOURCES = [
 # nombre d'éléments gardés par section, et maximum par source (pour varier)
 LIMITS = {"jeux": 12, "cert": 6}
 PER_SOURCE = {"jeux": 2, "cert": 6}
+
+# Sujets hors jeux vidéo écartés de la section jeux (séries, films…)
+HORS_SUJET = re.compile(r"\b(série|séries|film|films|prime video|netflix|disney\+|cinéma|saison \d|épisode)\b", re.I)
 
 # Risques repérés dans le texte des avis du CERT-FR (du plus grave au moins grave)
 RISKS = [
@@ -166,6 +168,8 @@ def main():
                     summary = "Article de " + pub
                 link = (it["link"] or "").strip()
                 if not title or not link.startswith("http"):
+                    continue
+                if section == "jeux" and HORS_SUJET.search(title):
                     continue
                 d = parse_date(it["date"])
                 entry = {
