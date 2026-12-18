@@ -17,7 +17,7 @@
       margin-top: 16px;
       padding: 6px 12px;
       border-radius: 6px;
-      background-color: rgba(10, 13, 18, 0.7);
+      background-color: rgba(16, 13, 10, 0.7);
       color: var(--text-muted);
       font-size: 0.88em;
     }
@@ -75,10 +75,25 @@
     .arrow:disabled { opacity: 0.35; cursor: default; border-color: rgba(255, 255, 255, 0.12); color: var(--text); }
     .arrow svg { width: 16px; height: 16px; }
 
+    /* Couleurs de la page Veille, accordées au fond doré */
+    :root {
+      --accent: #e9b949;
+      --accent-hover: #f3cd6b;
+      --accent-light: #fbeac0;
+      --accent-soft: rgba(233, 185, 73, 0.12);
+      --accent-glow: rgba(233, 185, 73, 0.35);
+      --on-accent: #1a1204;
+      --text-muted: #a69d8d;
+      --bg-card: rgba(22, 19, 15, 0.82);
+      --bg-nav: rgba(16, 13, 10, 0.85);
+      --bg-footer: #0b0907;
+      --border: rgba(255, 236, 200, 0.10);
+    }
+
     /* Fond d'écran de la page Veille */
     .page-bg.page-bg-veille {
       background:
-        linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0%, rgba(10, 13, 18, 0.45) 40%, rgba(10, 13, 18, 0.8) 100%),
+        linear-gradient(180deg, rgba(16, 13, 10, 0.55) 0%, rgba(16, 13, 10, 0.45) 40%, rgba(16, 13, 10, 0.8) 100%),
         url("img/fond-veille.jpg") center / cover no-repeat;
     }
 
@@ -87,7 +102,7 @@
     /* Image de fond de l'encadré jeux */
     .carousel.jeux {
       background:
-        linear-gradient(rgba(10, 13, 18, 0.72), rgba(10, 13, 18, 0.88)),
+        linear-gradient(rgba(16, 13, 10, 0.72), rgba(16, 13, 10, 0.88)),
         url("img/fond-jeux.jpg") center / cover,
         #0f141b;
     }
@@ -95,7 +110,7 @@
     /* Image de fond de l'encadré failles */
     .carousel.failles {
       background:
-        linear-gradient(rgba(10, 13, 18, 0.72), rgba(10, 13, 18, 0.88)),
+        linear-gradient(rgba(16, 13, 10, 0.72), rgba(16, 13, 10, 0.88)),
         url("img/fond-failles.jpg") center / cover,
         #0f141b;
     }
