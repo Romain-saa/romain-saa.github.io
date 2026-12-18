@@ -167,13 +167,12 @@
       pointer-events: none;
     }
 
-    /* La photo (Pixabay, libre de droits) avec un zoom très lent
-       pour un rendu vivant et fluide */
+    /* Photo de ma collection Dragon Ball Z, avec un zoom très lent */
     .hero-photo {
       position: absolute;
       inset: 0;
-      background: url("img/fond.jpg") center / cover no-repeat;
-      filter: saturate(1.1) brightness(0.85);
+      background: url("img/fond-dbz.jpg") center 30% / cover no-repeat;
+      filter: saturate(0.9) brightness(0.7) blur(1.5px);
       transform: scale(1.05);
       animation: slow-zoom 25s ease-in-out infinite alternate;
     }
