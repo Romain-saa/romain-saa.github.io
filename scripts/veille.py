@@ -33,8 +33,9 @@ SOURCES = [
      ["https://cert.cyber.gouv.fr/avis/feed/", "https://www.cert.ssi.gouv.fr/avis/feed/"]),
 ]
 
-# nombre d'éléments gardés par section
+# nombre d'éléments gardés par section, et maximum par source (pour varier)
 LIMITS = {"jeux": 6, "cert": 6}
+PER_SOURCE = {"jeux": 2, "cert": 6}
 
 # Risques repérés dans le texte des avis du CERT-FR (du plus grave au moins grave)
 RISKS = [
@@ -167,13 +168,14 @@ def main():
             print(f"ATTENTION : aucun flux n'a répondu pour {name}", file=sys.stderr)
 
     for key, items in sections.items():
-        seen, unique = set(), []
+        seen, per_source, kept = set(), {}, []
         for it in sorted(items, key=lambda x: x["date"] or "", reverse=True):
-            if it["link"] in seen:
+            if it["link"] in seen or per_source.get(it["source"], 0) >= PER_SOURCE[key]:
                 continue
             seen.add(it["link"])
-            unique.append(it)
-        sections[key] = unique[:LIMITS[key]]
+            per_source[it["source"]] = per_source.get(it["source"], 0) + 1
+            kept.append(it)
+        sections[key] = kept[:LIMITS[key]]
 
     # si tout a échoué, on garde l'ancien fichier plutôt que d'afficher une page vide
     if not any(sections.values()) and OUT.exists():

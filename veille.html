@@ -263,7 +263,10 @@
   }
 
   function certItem(it) {
-    const title = (it.title || "").replace(/\s*\(CERTFR-[^)]*\)\s*$/, "");
+    // retire la référence et la date entre parenthèses, déjà affichées en dessous
+    const title = (it.title || "")
+      .replace(/\s*\(CERTFR-[^)]*\)\s*$/, "")
+      .replace(/\s*\(\d{1,2}(er)? [^)]+ \d{4}\)\s*$/, "");
     const kind = it.type === "alerte" ? "Alerte" : "Avis";
     const risks = (it.risks || []).map((r) => `<span class="risk">${esc(r)}</span>`).join("");
     return `<li class="feed-item"><a href="${esc(it.link)}" target="_blank" rel="noopener">
