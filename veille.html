@@ -116,44 +116,6 @@
       font-size: 0.92em;
     }
 
-    /* Comment ça marche + sources */
-    .how { margin-top: 5px; }
-    .how h2 { margin: 0 0 10px; font-size: 1.2em; }
-
-    .steps {
-      margin: 0 0 18px;
-      padding-left: 20px;
-      color: #c3cad5;
-      line-height: 1.7;
-    }
-
-    .steps li::marker { color: var(--accent); }
-
-    .sources {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .sources a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background-color: rgba(255, 255, 255, 0.04);
-      font-size: 0.88em;
-      font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .sources a:hover { border-color: var(--accent); color: var(--accent); }
-    .sources svg { width: 13px; height: 13px; color: #f59e0b; }
-
     @media (max-width: 900px) {
       .feeds { grid-template-columns: 1fr; }
     }
@@ -209,22 +171,6 @@
       <ul class="feed-list" id="feed-cert"></ul>
     </section>
   </div>
-
-  <section class="card how">
-    <h2>Comment fonctionne ma veille</h2>
-    <ol class="steps">
-      <li>Chaque matin, une tâche planifiée GitHub Actions lance un script Python.</li>
-      <li>Le script lit les flux RSS de mes sources et garde les articles les plus récents.</li>
-      <li>Pour les avis du CERT-FR, il repère dans le texte les risques (exécution de code à distance, élévation de privilèges…) pour en déduire la criticité.</li>
-      <li>Le résultat est enregistré sur le site, et cette page l'affiche.</li>
-    </ol>
-    <ul class="sources">
-      <li><a href="https://www.tomsguide.fr/category/gaming/feed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> Tom's Guide</a></li>
-      <li><a href="https://www.gameblog.fr/rssmap/rss_all.xml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> Gameblog</a></li>
-      <li><a href="https://www.tomshardware.fr/feed/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> Tom's Hardware</a></li>
-      <li><a href="https://cert.cyber.gouv.fr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> CERT-FR</a></li>
-    </ul>
-  </section>
 </main>
 
 <footer>
