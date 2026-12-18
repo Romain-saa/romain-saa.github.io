@@ -75,6 +75,13 @@
     .arrow:disabled { opacity: 0.35; cursor: default; border-color: rgba(255, 255, 255, 0.12); color: var(--text); }
     .arrow svg { width: 16px; height: 16px; }
 
+    /* Fond d'écran de la page Veille */
+    .page-bg.page-bg-veille {
+      background:
+        linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0%, rgba(10, 13, 18, 0.45) 40%, rgba(10, 13, 18, 0.8) 100%),
+        url("img/fond-veille.jpg") center / cover no-repeat;
+    }
+
     .carousel { min-width: 0; }
 
     /* Image de fond de l'encadré jeux */
@@ -178,7 +185,7 @@
 
 <body>
 
-<div class="page-bg" aria-hidden="true"></div>
+<div class="page-bg page-bg-veille" aria-hidden="true"></div>
 
 <nav class="navbar" aria-label="Navigation principale">
   <ul class="nav-links" id="navLinks">
